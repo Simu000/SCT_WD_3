@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2&family=Roboto:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #f9d5ec, #d5e3f9, #d5f9e3);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Navbar */
+nav {
+  background: rgba(37, 9, 37, 0.85);
+  backdrop-filter: blur(6px);
+  color: white;
+  height: 65px;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+nav ul {
+  list-style-type: none;
+}
+
+/* Game Container */
+.gameContainer { 
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 60px;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* Tic Tac Toe grid */
+.container {
+  display: grid;
+  grid-template-rows: repeat(3, 10vw);
+  grid-template-columns: repeat(3, 10vw);
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+}
+
+.box {
+  border: 2px solid rgba(0,0,0,0.15);
+  font-size: 8vw;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s, transform 0.2s;
+}
+
+.box:hover {
+  background: rgba(255,255,255,0.8);
+  transform: scale(1.05);
+}
+
+/* X and O style */
+.boxtext {
+  font-family: 'Baloo Bhaina 2', cursive;
+  font-weight: bold;
+  color: #911d91;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.boxtext:empty::after {
+  content: "";
+  display: inline-block;
+  height: 100%;
+}
+
+/* Game Info Panel */
+.gameInfo {
+  padding: 20px 34px;
+  font-family: 'Baloo Bhaina 2', cursive;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.gameInfo h1 {
+  font-size: 2rem;
+  color: #5a0a5a;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+}
+
+.info {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-top: 10px;
+}
+
+/* Reset button */
+#reset {
+  margin: 15px 0;
+  padding: 8px 25px;
+  background: linear-gradient(135deg, #f3e7f9, #d9c9ff);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Baloo Bhaina 2', cursive;
+  font-size: 16px;
+  font-weight: bolder;
+  transition: all 0.3s;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+#reset:hover {
+  background: linear-gradient(135deg, #d9c9ff, #f3e7f9);
+  transform: translateY(-3px);
+}
+
+/* Winning line */
+.line {
+  background-color: #911d91;
+  height: 5px;
+  width: 0;
+  position: absolute;
+  border-radius: 5px;
+  box-shadow: 0 0 12px #911d91;
+  transition: width 1s ease-in-out;
+}
+
+/* Winner image */
+.imgbox img {
+  width: 0;
+  transition: width 0.6s ease-in-out;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Remove borders for clean edges */
+.br-0 { border-right: 0; }
+.bl-0 { border-left: 0; }
+.bt-0 { border-top: 0; }
+.bb-0 { border-bottom: 0; }
+
+/* Responsive */
+@media screen and (max-width: 950px) {
+  .container { 
+    grid-template-rows: repeat(3, 22vw);
+    grid-template-columns: repeat(3, 22vw);
+  }
+  .gameInfo h1 { font-size: 1.6rem; }
+}
